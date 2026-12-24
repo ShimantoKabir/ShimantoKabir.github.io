@@ -52,6 +52,24 @@ h1#heading{font-size:clamp(44px,5.08vw,70px);letter-spacing:-.063em}
 h1#heading em{font-size:1.5em}
 @media(max-width:820px){h1#heading{font-size:clamp(30px,9.85vw,75px)}}
 @media(max-width:550px){h1#heading{font-size:10.1vw}}
+.skill-heading{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:16px 0 38px}
+.skill-heading h2{margin:0}
+.skill-search:not([hidden]){display:flex;align-items:center;gap:12px;width:min(320px,100%);padding:0 16px;color:var(--green);background:#fff;border:1px solid #91aaa2;border-radius:32px}
+.skill-search:focus-within{outline:3px solid var(--green);outline-offset:3px}
+.skill-search input{font:inherit;font-size:16px;line-height:1.4;padding:12px 0;color:var(--ink);border:0;background:transparent;width:100%;min-width:0;outline:none}
+.skill-search input::placeholder{color:#56716a}
+.skill-result:not(:empty){margin:-12px 0 22px;font-size:16px}
+#skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(30px,5vw,78px)}
+.skill-group{padding:25px 0 26px;border-top:1px solid var(--stroke)}
+.skill-group h3{display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.05vw,28px);letter-spacing:-.04em;line-height:1.15}
+.skill-group h3 span{width:40px;height:40px;flex:none;display:grid;place-items:center;background:var(--pale);border-radius:12px;color:var(--green)}
+.skill-group .ic{width:22px;height:22px}
+.skill-group ul{margin:10px 0 0 54px;padding:0;list-style:none;font-size:16px;line-height:1.8;color:var(--body)}
+.skill-group li{display:inline}
+.skill-group li:not(:last-child)::after{content:"\00a0· ";color:var(--green);font-weight:750;white-space:normal}
+.skill-match{background:#baf1dd;color:var(--ink);border-radius:4px}
+@media(max-width:925px){.skill-group ul{margin-left:0}}
+@media(max-width:740px){#skill-groups{grid-template-columns:minmax(0,1fr)}.skill-heading{flex-direction:column;align-items:flex-start;margin-bottom:28px}.skill-group{padding:22px 0}.skill-group ul{line-height:1.7}.skill-search:not([hidden]){width:100%}}
 </style>
 </head>
 <body id="top">
@@ -65,7 +83,7 @@ h1#heading em{font-size:1.5em}
 </svg>
 <header><div class="top wrap">
 <a class="identity" href="#top"><svg class="brand" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#00695c"/><path d="M9 27 20 13M19 27 30 13" stroke="#faf9f4" stroke-width="5"/><circle cx="30" cy="27" r="2.6" fill="#ffad77"/></svg>Shahariar Kabir</a>
-<div class="navset"><nav aria-label="Main" id="navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a></nav><a class="cta" href="#contact">Let’s talk <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Navigation menu"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path class="bars" d="M3 8h18M3 16h18"/><path class="close" d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+<div class="navset"><nav aria-label="Main" id="navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#about">About</a></nav><a class="cta" href="#contact">Let’s talk <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Navigation menu"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path class="bars" d="M3 8h18M3 16h18"/><path class="close" d="m5 5 14 14M5 19 19 5"/></svg></button></div>
 </div></header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="heading">
@@ -76,7 +94,7 @@ h1#heading em{font-size:1.5em}
 <div class="illustration" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="600" height="520" fill="none" role="img" aria-label="Illustration of a laptop running an experiment dashboard, a code window and a cup of coffee"><defs><pattern id="skHeroSpeckle" patternUnits="userSpaceOnUse" width="8" height="8"><circle cx="2" cy="2" r="1.15" fill="#006d60"/></pattern><pattern id="skHeroHatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(35)"><path stroke="#102c2b" stroke-width="1.3" d="M0 0V4"/></pattern><clipPath id="skHeroScreen"><rect x="13" y="15" width="336" height="214" rx="5"/></clipPath></defs><path fill="#d8f0e3" d="M62 321C25 230 46 137 156 85C255 38 299 8 389 28C481 49 523 105 528 207C531 302 494 401 359 450C216 502 104 425 62 321Z"/><path fill="url(#skHeroSpeckle)" opacity=".49" d="M117 114Q148 64 255 57L271 134ZM440 120L544 123V218L467 210ZM55 248L99 252L98 294L51 297Z"/><path fill="#102c2b" opacity=".12" d="M17 405Q20 391 145 379L428 356L566 419Q580 427 523 443L251 498Q221 503 193 486L102 435Q13 429 17 405Z"/><g stroke="#102c2b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M507 352C566 335 580 291 559 274C539 258 502 286 526 311C548 334 595 299 581 254C570 220 526 209 507 193" stroke-width="10"/><path d="M507 352C566 335 580 291 559 274C539 258 502 286 526 311C548 334 595 299 581 254C570 220 526 209 507 193" stroke="#fffdf6" stroke-width="4.1"/><g transform="translate(508 193) rotate(30)"><path fill="#72dbc1" d="M-29 -13H-8Q0 -13 0 -5V5Q0 13 -8 13H-29Z"/><path fill="#fffdf6" d="M-46 -9H-29V9H-46Z"/><path d="M-39 -3V3M-11 -4V4M-18 -4V4" stroke-width="2.4"/></g><g transform="matrix(1 -.163 .198 1 73 139)"><path d="M13 0H349Q362 0 362 13V244H0V13Q0 0 13 0Z" fill="#102c2b" transform="translate(-5 4)"/><path d="M13 0H349Q362 0 362 13V244H0V13Q0 0 13 0Z" fill="#72dbc1"/><rect x="13" y="15" width="336" height="214" rx="5" fill="#fffdf6"/><circle cx="181" cy="7" r="2" fill="#102c2b"/><g clip-path="url(#skHeroScreen)" stroke-width="2.4"><path fill="#102c2b" d="M13 35H59V230H13Z"/><path fill="#fffdf6" d="M13 15H349V39H13Z"/><circle cx="26" cy="27" r="3.5" fill="#ff905c"/><circle cx="38" cy="27" r="3.5" fill="#ffda94"/><circle cx="50" cy="27" r="3.5" fill="#72dbc1"/><rect x="101" y="23" width="165" height="8" rx="4" stroke="none" fill="#cae8dd"/><path d="M326 25H337M326 29H337" stroke-width="2.1"/><path d="M27 68L36 52L45 68Z" fill="#72dbc1" stroke="#72dbc1" stroke-width="1.8"/><rect x="22" y="84" width="28" height="24" rx="6" fill="#72dbc1" stroke="none"/><path d="M30 101V96M36 101V91M42 101V94" stroke-width="2.8"/><g stroke="#fffdf6" stroke-width="2.4"><circle cx="36" cy="126" r="6"/><path d="M36 120V126H42M29 153L36 149L43 153L36 157ZM29 158L36 162L43 158M29 184H43M29 189H39"/></g><rect x="74" y="51" width="67" height="7" rx="3.5" fill="#102c2b" stroke="none"/><rect x="74" y="64" width="34" height="4" rx="2" fill="#006d60" stroke="none"/><path d="M77 83H332M77 106H332M77 129H332M77 151H332" stroke="#cfe2d9" stroke-width="1.1" stroke-dasharray="4 5"/><path d="M77 137C93 139 97 118 110 118S135 134 151 119S172 94 190 94S215 110 230 97S245 76 263 80S289 99 306 71L322 57V151H77Z" fill="#a7ead2" stroke="none"/><path d="M77 137C93 139 97 118 110 118S135 134 151 119S172 94 190 94S215 110 230 97S245 76 263 80S289 99 306 71L322 57" stroke="#006d60" stroke-width="4"/><path d="M77 151H330M311 60L323 55V67" stroke="#006d60" stroke-width="3.5"/><circle cx="110" cy="118" r="5" fill="#fffdf6"/><circle cx="190" cy="94" r="5" fill="#ff905c"/><circle cx="263" cy="80" r="5" fill="#fffdf6"/><rect x="75" y="163" width="118" height="54" rx="6" stroke-width="1.8"/><circle cx="104" cy="190" r="16" stroke="#72dbc1" stroke-width="10"/><path d="M104 174A16 16 0 0 1 120 190" stroke="#006d60" stroke-width="10" stroke-linecap="butt"/><path d="M104 174A16 16 0 0 0 88 190" stroke="#ff905c" stroke-width="10" stroke-linecap="butt"/><path d="M136 183H176M136 192H163M136 201H170" stroke-width="4"/><rect x="205" y="163" width="128" height="54" rx="6" stroke-width="1.8"/><rect x="217" y="199" width="8" height="10" rx="2" fill="#006d60" stroke="none"/><rect x="230.6" y="189" width="8" height="20" rx="2" fill="#72dbc1" stroke="none"/><rect x="244.2" y="195" width="8" height="14" rx="2" fill="#006d60" stroke="none"/><rect x="257.8" y="183" width="8" height="26" rx="2" fill="#72dbc1" stroke="none"/><rect x="271.4" y="178" width="8" height="31" rx="2" fill="#006d60" stroke="none"/><rect x="285" y="185" width="8" height="24" rx="2" fill="#72dbc1" stroke="none"/><rect x="298.6" y="180" width="8" height="29" rx="2" fill="#006d60" stroke="none"/><rect x="312.2" y="172" width="8" height="37" rx="2" fill="#ff905c" stroke="none"/></g><rect x="13" y="15" width="336" height="214" rx="5" stroke-width="2.6"/><path d="M15 234H346" stroke="url(#skHeroHatch)" stroke-width="6"/></g><path d="M121 383L482 324L580 415L580 427Q580 433 570 435L238 490Q221 492 213 485L125 402Q121 398 121 392Z" fill="#006d60"/><path d="M121 383L220 473L219 488Q214 487 207 480L125 402Q121 398 121 392Z" fill="#102c2b"/><path d="M121 383L483 324L577 412Q584 419 571 421L239 476Q223 479 215 471Z" fill="#72dbc1"/><path d="M127 384L216 468Q224 475 241 472L575 417" stroke="#fffdf6" stroke-width="2.1"/><g transform="matrix(1 -.163 .93 .88 121 383)"><path d="M26 0H335V6H26Z" fill="#102c2b" stroke-width="1"/><rect x="24" y="10" width="312" height="59" rx="6" stroke="#006d60" stroke-width="2.4"/><g fill="#102c2b" stroke="none" transform="translate(31 13)"><rect x="0" y="0" width="17" height="10" rx="2.4"/><rect x="21" y="0" width="17" height="10" rx="2.4"/><rect x="42" y="0" width="17" height="10" rx="2.4"/><rect x="63" y="0" width="17" height="10" rx="2.4"/><rect x="84" y="0" width="17" height="10" rx="2.4"/><rect x="105" y="0" width="17" height="10" rx="2.4"/><rect x="126" y="0" width="17" height="10" rx="2.4"/><rect x="147" y="0" width="17" height="10" rx="2.4"/><rect x="168" y="0" width="17" height="10" rx="2.4"/><rect x="189" y="0" width="17" height="10" rx="2.4"/><rect x="210" y="0" width="17" height="10" rx="2.4"/><rect x="231" y="0" width="17" height="10" rx="2.4"/><rect x="252" y="0" width="17" height="10" rx="2.4"/><rect x="273" y="0" width="25" height="10" rx="2.4"/><rect x="0" y="14" width="25" height="10" rx="2.4"/><rect x="29" y="14" width="17" height="10" rx="2.4"/><rect x="50" y="14" width="17" height="10" rx="2.4"/><rect x="71" y="14" width="17" height="10" rx="2.4"/><rect x="92" y="14" width="17" height="10" rx="2.4"/><rect x="113" y="14" width="17" height="10" rx="2.4"/><rect x="134" y="14" width="17" height="10" rx="2.4"/><rect x="155" y="14" width="17" height="10" rx="2.4"/><rect x="176" y="14" width="17" height="10" rx="2.4"/><rect x="197" y="14" width="17" height="10" rx="2.4"/><rect x="218" y="14" width="17" height="10" rx="2.4"/><rect x="239" y="14" width="17" height="10" rx="2.4"/><rect x="260" y="14" width="17" height="10" rx="2.4"/><rect x="281" y="14" width="17" height="10" rx="2.4"/><rect x="0" y="28" width="30" height="10" rx="2.4"/><rect x="34" y="28" width="17" height="10" rx="2.4"/><rect x="55" y="28" width="17" height="10" rx="2.4"/><rect x="76" y="28" width="17" height="10" rx="2.4"/><rect x="97" y="28" width="17" height="10" rx="2.4"/><rect x="118" y="28" width="17" height="10" rx="2.4"/><rect x="139" y="28" width="17" height="10" rx="2.4"/><rect x="160" y="28" width="17" height="10" rx="2.4"/><rect x="181" y="28" width="17" height="10" rx="2.4"/><rect x="202" y="28" width="17" height="10" rx="2.4"/><rect x="223" y="28" width="17" height="10" rx="2.4"/><rect x="244" y="28" width="17" height="10" rx="2.4"/><rect x="265" y="28" width="29" height="10" rx="2.4"/><rect x="0" y="42" width="19" height="10" rx="2.4"/><rect x="23" y="42" width="19" height="10" rx="2.4"/><rect x="46" y="42" width="19" height="10" rx="2.4"/><rect x="69" y="42" width="20" height="10" rx="2.4"/><rect x="93" y="42" width="116" height="10" rx="2.4"/><rect x="213" y="42" width="19" height="10" rx="2.4"/><rect x="236" y="42" width="19" height="10" rx="2.4"/><rect x="259" y="42" width="18" height="10" rx="2.4"/><rect x="281" y="42" width="17" height="10" rx="2.4"/></g><path d="M145 58H225" stroke="#72dbc1" stroke-width="1.8"/><rect x="127" y="74" width="108" height="25" rx="4" stroke-width="2.3" fill="#b3f0dc"/></g><path d="M354 458L358 462Q360 464 366 463L444 450L453 442" fill="#102c2b"/><path d="M532 433L553 429" stroke="#fffdf6"/><g transform="translate(341 196) rotate(-8)"><path d="M0 0L20 83L36 61L55 88L72 76L52 49L79 42Z" fill="#102c2b" transform="translate(3 6)"/><path d="M0 0L20 83L36 61L55 88L72 76L52 49L79 42Z" fill="#fffdf6" stroke-width="4"/><path d="M12 18L22 59" stroke="#72dbc1" stroke-width="5"/><path d="M-10 10L-23 12M-7 -2L-14 -6M11 -4L22 -7" stroke-width="3.5"/></g><g transform="translate(33 72) rotate(-11 59 40)"><rect x="0" y="5" width="117" height="77" rx="15" fill="#102c2b"/><rect x="3" y="0" width="117" height="77" rx="15" fill="#ff905c"/><path d="M38 25L21 39L38 53M70 18L53 59M84 25L102 39L84 53" stroke-width="7"/><path d="M13 18Q13 9 23 9H36" stroke="#fffdf6" stroke-width="3"/></g><g transform="translate(54 339)"><path d="M8 9C-44 -8 -45 57 9 56" stroke-width="18"/><path d="M8 9C-44 -8 -45 57 9 56" stroke="#ff905c" stroke-width="10"/><path d="M0 0Q1 61 12 71C25 83 68 82 81 71Q92 61 93 0Z" fill="#ff905c"/><path d="M64 18Q66 55 49 78Q73 78 80 69Q88 59 91 6Z" fill="#e86d41" stroke="none"/><path d="M71 28Q71 52 64 69L77 64L85 20Z" fill="url(#skHeroHatch)" stroke="none" opacity=".65"/><ellipse cx="46.5" cy="0" rx="46.5" ry="16" fill="#fffdf6"/><ellipse cx="46.5" cy="2" rx="37" ry="9" fill="#102c2b"/><path d="M22 3C32 -3 52 -4 69 1" stroke="#aa7450" stroke-width="3.5"/><path d="M12 21Q12 41 17 51" stroke="#ffdcaf" stroke-width="4.5"/><path d="M10 -31C23 -46 -3 -49 10 -66M30 -29C44 -41 12 -61 29 -77" stroke="#006d60" stroke-width="4"/></g><path d="M0 -21 Q1 -2 17 0 Q1 2 0 21 Q-2 2 -17 0 Q-2 -2 0 -21Z" fill="#ff905c" transform="translate(450 49) scale(1.1)" stroke-width="2.3636363636363633"/><path d="M0 -21 Q1 -2 17 0 Q1 2 0 21 Q-2 2 -17 0 Q-2 -2 0 -21Z" fill="#fffdf6" transform="translate(530 88) scale(0.63)" stroke-width="4.126984126984127"/><path d="M0 -21 Q1 -2 17 0 Q1 2 0 21 Q-2 2 -17 0 Q-2 -2 0 -21Z" fill="#72dbc1" transform="translate(40 218) scale(0.78)" stroke-width="3.3333333333333335"/><path d="M0 -21 Q1 -2 17 0 Q1 2 0 21 Q-2 2 -17 0 Q-2 -2 0 -21Z" fill="#fffdf6" transform="translate(152 465) scale(0.81)" stroke-width="3.2098765432098766"/><path d="M0 -21 Q1 -2 17 0 Q1 2 0 21 Q-2 2 -17 0 Q-2 -2 0 -21Z" fill="#ff905c" transform="translate(489 473) scale(0.65)" stroke-width="4"/><path d="M62 44L46 26M83 42L81 18M44 58L23 52M482 113L506 98M489 129L517 126" stroke-width="4"/></g></svg></div>
 </section>
 <div class="proof wrap" aria-label="Experience">
-<div><b>2018</b><span>Started my engineering career</span></div><div><b>3+ years</b><span>Developing A/B tests</span></div><div><b>8+ years</b><span>Software engineering experience</span></div><div><b>8</b><span>Completed Upwork jobs</span></div>
+<div><b>2018</b><span>Started my engineering career</span></div><div><b>8+ years</b><span>Software engineering experience</span></div><div><b>3+ years</b><span>Developing A/B tests</span></div><div><b>8</b><span>Completed Upwork jobs</span></div>
 </div>
 <section class="section wrap" id="work" aria-labelledby="work-heading">
 <div class="label">Selected work</div>
@@ -119,6 +137,59 @@ h1#heading em{font-size:1.5em}
 <article><span class="num">05 / Coordinate</span><h3>Keep delivery on track</h3><p>I turn requests into priorities, coordinate the work and give you clear updates on what’s ready, what’s blocked and what needs a decision.</p></article>
 <article><span class="num">06 / Support</span><h3>Help the team grow</h3><p>I can help with HR tasks such as technical hiring and onboarding. I document how systems work so new team members can get started.</p></article>
 </div></section>
+<section class="section wrap" id="skills" aria-labelledby="skills-heading">
+<div class="label">Expertise</div>
+<div class="skill-heading">
+<h2 id="skills-heading">Skills &amp; <em>tools.</em></h2>
+<label class="skill-search" hidden>
+<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" id="skill-filter" aria-label="Search skills and categories" aria-controls="skill-groups" placeholder="Search skills and tools" autocomplete="off">
+</label>
+</div>
+<p class="skill-result" role="status"></p>
+<div id="skill-groups">
+<article class="skill-group">
+<h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v14H4zM8 7V4h8v3M4 12h16M10 12v2h4v-2"/></svg></span>Product delivery</h3>
+<ul><li>Customer discovery</li><li>Requirements gathering</li><li>Product planning</li><li>Prototyping</li><li>Project management</li><li>Full-stack development</li><li>Feature delivery</li></ul>
+</article>
+<article class="skill-group">
+<h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4 18a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-9V3M8 13h8"/><circle cx="11" cy="17" r=".65"/></svg></span>CRO &amp; experimentation</h3>
+<ul><li>Conversion rate optimisation</li><li>A/B testing</li><li>Hypothesis development</li><li>Audience targeting</li><li>Optimizely</li><li>Adobe Target</li><li>Experiment analysis</li></ul>
+</article>
+<article class="skill-group">
+<h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="13" rx="2"/><path d="M6 20h5M9 17v3M2 8h14"/><rect x="13" y="10" width="9" height="11" rx="1.7" fill="var(--pale)"/><path d="M17 18h1"/></svg></span>Web &amp; mobile</h3>
+<ul><li>JavaScript</li><li>TypeScript</li><li>React.js</li><li>Next.js</li><li>Vue.js</li><li>Nuxt.js</li><li>Flutter</li><li>Dart</li><li>GetX</li><li>Android development</li></ul>
+</article>
+<article class="skill-group">
+<h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg></span>Backend &amp; APIs</h3>
+<ul><li>Python</li><li>FastAPI</li><li>Java</li><li>Spring Boot</li><li>Node.js</li><li>Express.js</li><li>NestJS</li><li>PHP</li><li>Laravel</li><li>.NET MVC</li><li>REST APIs</li></ul>
+</article>
+<article class="skill-group">
+<h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v5m6-5v5M4 8h12v2a6 6 0 0 1-12 0zM10 16v1a4 4 0 0 0 8 0v-2h3"/></svg></span>Content &amp; integrations</h3>
+<ul><li>Adobe Experience Manager (AEM)</li><li>Custom Java components</li><li>API integration</li><li>Dialogflow chatbots</li><li>Zoho SalesIQ</li><li>PayPal</li><li>Google Maps &amp; Places APIs</li></ul>
+</article>
+<article class="skill-group">
+<h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Data &amp; automation</h3>
+<ul><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>Redis</li><li>Caching</li><li>TypeORM</li><li>Firebase</li><li>Dashboards</li><li>Google Sheets reporting</li><li>Business process automation</li></ul>
+</article>
+<article class="skill-group">
+<h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span>Software architecture</h3>
+<ul><li>Clean Architecture</li><li>Microservices</li><li>Builder, Singleton and Factory design patterns</li></ul>
+</article>
+<article class="skill-group">
+<h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18H6a4 4 0 0 1-1-8 7 7 0 0 1 14 1 3.5 3.5 0 0 1-1 7h-1m-5-6v9m-3-6 3-3 3 3"/></svg></span>Cloud &amp; DevOps</h3>
+<ul><li>AWS</li><li>Google Cloud Platform (GCP)</li><li>Docker</li><li>Vercel</li><li>Load balancing</li><li>Deployment</li><li>Production monitoring</li><li>GitHub</li><li>Bitbucket</li></ul>
+</article>
+<article class="skill-group">
+<h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5zM8 12l3 3 5-6"/></svg></span>QA &amp; maintenance</h3>
+<ul><li>Quality assurance</li><li>WebdriverIO</li><li>Test automation</li><li>Troubleshooting</li><li>Bug fixes</li><li>System maintenance</li><li>Technical documentation</li></ul>
+</article>
+<article class="skill-group">
+<h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 7 0 0 1 14 0m0-16a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 5"/></svg></span>People &amp; support</h3>
+<ul><li>Customer support</li><li>Client communication</li><li>Team coordination</li><li>Jira</li><li>HR support</li><li>Technical hiring</li><li>Onboarding</li></ul>
+</article>
+</div>
+</section>
 <section id="about" class="about wrap" aria-labelledby="about-heading">
 <div class="sig"><div class="portrait" aria-hidden="true">SK<img src="https://avatars.githubusercontent.com/u/35477596?v=4" width="124" height="124" loading="lazy" alt="" onerror="this.hidden=true;this.style.display='none'"></div><div><h2 id="about-heading">Shahariar Kabir</h2><p>Forward Deployed Engineer<br>Dhaka, Bangladesh</p></div></div>
 <p class="story">I’m a senior software engineer who works directly with business owners and their customers. If a customer tells me where they got stuck, I can trace the issue, fix it, ship the change and follow up with them.</p>
@@ -165,6 +236,32 @@ choices.forEach(button=>button.addEventListener('click',()=>{
  document.getElementById('caption').textContent=text;
  document.querySelector('.track div').style.width=orders/80*100+'%';
 }));
+const skillSearch=document.querySelector('#skill-filter');
+const skillGroups=[...document.querySelectorAll('.skill-group')];
+const skillStatus=document.querySelector('.skill-result');
+function skillText(value){
+  return value.toLowerCase().replaceAll('optimisation','optimization').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function filterSkills(){
+  const query=skillText(skillSearch.value);
+  const compact=query.replaceAll(' ','');
+  const labels=[...document.querySelectorAll('#skill-groups h3,#skill-groups li')];
+  const exact=labels.filter(label=>(' '+skillText(label.textContent)+' ').includes(' '+query+' '));
+  const matches=new Set(exact.length?exact:labels.filter(label=>skillText(label.textContent).replaceAll(' ','').includes(compact)));
+  let count=0;
+  for(const group of skillGroups){
+    group.hidden=Boolean(query)&&![...group.querySelectorAll('h3,li')].some(item=>matches.has(item));
+    if(!group.hidden)count++;
+    for(const item of group.querySelectorAll('li')){
+      item.classList.toggle('skill-match',Boolean(query)&&matches.has(item));
+    }
+  }
+  skillStatus.textContent=!query?'':count===0?'No matches. Try another skill or clear the search.':
+    count===1?'1 matching category':count+' matching categories';
+}
+skillSearch.parentElement.hidden=false;
+skillSearch.addEventListener('input',filterSkills);
+filterSkills();
 </script>
 </body>
 </html>
